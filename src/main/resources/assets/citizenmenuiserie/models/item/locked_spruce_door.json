@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "citizenmenuiserie:item/locked_spruce_door"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "citizenmenuiserie:block/key_machine"
+    },
+    "facing=east": {
+      "model": "citizenmenuiserie:block/key_machine",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "citizenmenuiserie:block/key_machine",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "citizenmenuiserie:block/key_machine",
+      "y": 270
+    }
+  }
+}
