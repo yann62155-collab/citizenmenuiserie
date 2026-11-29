@@ -123,7 +123,12 @@ public class KeyedDoorBlock extends DoorBlock implements EntityBlock {
         return InteractionResult.sidedSuccess(level.isClientSide);
     }
 
-    private void tryUse(BlockState state, Level level, BlockPos pos, Player player) {
+    /**
+     * Ouvre ou ferme la porte si le joueur tient la bonne clé.
+     * Public : aussi appelé par {@link fr.citizen.menuiserie.event.LockInteractEvents}
+     * pour passer avant les plugins de protection (WorldGuard…).
+     */
+    public void tryUse(BlockState state, Level level, BlockPos pos, Player player) {
         KeyedDoorBlockEntity door = getDoorEntity(level, state, pos);
         if (door == null) return;
 

@@ -8,7 +8,7 @@ Il ajoute les portes à clé, les clés, l'établi de menuiserie et la machine �
 ```
 ./gradlew build
 ```
-Le JAR est créé dans `build/libs/citizenmenuiserie-1.0.0.jar`. Il faut l'installer **sur le serveur et chez les joueurs** (blocs, items et écrans personnalisés).
+Le JAR est créé dans `build/libs/citizenmenuiserie-1.0.1.jar`. Il faut l'installer **sur le serveur et chez les joueurs** (blocs, items et écrans personnalisés).
 
 ## Contenu
 
@@ -54,3 +54,6 @@ Chaque clé affiche dans son infobulle le nom de la serrure, son numéro gravé 
 - La serrure est un composant de données `citizenmenuiserie:lock_data` (UUID, nom, porteur), stocké sur les clés et les items de porte, et dans un bloc-entité sur la moitié basse de la porte.
 - Réseau : 2 paquets client vers serveur (`craft_door`, `key_machine`). Le serveur vérifie toujours le menu ouvert, la distance et les matériaux.
 - Pas de base de données ni de configuration.
+
+## Compatibilité WorldGuard / protections de zone
+Les portes à clé passent **avant** WorldGuard (et les autres protections de zone) : le clic droit sur une porte à clé est géré en priorité maximale par le mod, même si un plugin l'a déjà bloqué. La porte reste protégée par **sa clé** : sans la bonne clé en main, elle ne s'ouvre pas. Tous les autres blocs restent protégés normalement par WorldGuard.
