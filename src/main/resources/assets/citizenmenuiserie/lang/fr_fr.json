@@ -1,0 +1,18 @@
+{
+  "block.citizenmenuiserie.menuiserie_table": "Établi de menuiserie",
+  "block.citizenmenuiserie.key_machine": "Machine à clés",
+  "itemGroup.citizenmenuiserie.menuiserie": "Citizen Menuiserie",
+  "menu.citizenmenuiserie.menuiserie": "Établi de menuiserie",
+  "menu.citizenmenuiserie.key_machine": "Machine à clés",
+  "block.citizenmenuiserie.locked_oak_door": "Porte à clé en chêne",
+  "block.citizenmenuiserie.locked_spruce_door": "Porte à clé en épicéa",
+  "block.citizenmenuiserie.locked_birch_door": "Porte à clé en bouleau",
+  "block.citizenmenuiserie.locked_dark_oak_door": "Porte à clé en chêne noir",
+  "block.citizenmenuiserie.locked_iron_door": "Porte à clé en fer forgé",
+  "item.citizenmenuiserie.iron_key": "Clé en fer",
+  "item.citizenmenuiserie.blank_iron_key": "Clé vierge en fer",
+  "item.citizenmenuiserie.copper_key": "Clé en cuivre",
+  "item.citizenmenuiserie.blank_copper_key": "Clé vierge en cuivre",
+  "item.citizenmenuiserie.gold_key": "Clé en or",
+  "item.citizenmenuiserie.blank_gold_key": "Clé vierge en or"
+}

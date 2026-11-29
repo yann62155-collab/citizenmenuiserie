@@ -1,0 +1,10 @@
+{
+  "replace": false,
+  "values": [
+    "citizenmenuiserie:menuiserie_table",
+    "citizenmenuiserie:locked_oak_door",
+    "citizenmenuiserie:locked_spruce_door",
+    "citizenmenuiserie:locked_birch_door",
+    "citizenmenuiserie:locked_dark_oak_door"
+  ]
+}

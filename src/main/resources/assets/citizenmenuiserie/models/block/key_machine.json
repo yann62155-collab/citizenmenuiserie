@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/orientable",
+  "textures": {
+    "top": "citizenmenuiserie:block/key_machine_top",
+    "front": "citizenmenuiserie:block/key_machine_front",
+    "side": "citizenmenuiserie:block/key_machine_side"
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "citizenmenuiserie:block/menuiserie_table"
+    }
+  }
+}
