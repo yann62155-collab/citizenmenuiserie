@@ -14,5 +14,11 @@
   "item.citizenmenuiserie.copper_key": "Clé en cuivre",
   "item.citizenmenuiserie.blank_copper_key": "Clé vierge en cuivre",
   "item.citizenmenuiserie.gold_key": "Clé en or",
-  "item.citizenmenuiserie.blank_gold_key": "Clé vierge en or"
+  "item.citizenmenuiserie.blank_gold_key": "Clé vierge en or",
+  "item.citizenmenuiserie.arc_court": "Arc court du braconnier",
+  "item.citizenmenuiserie.arc_long": "Arc long en if",
+  "item.citizenmenuiserie.arc_composite": "Arc composite en corne",
+  "item.citizenmenuiserie.arc_sylvestre": "Arc sylvestre",
+  "item.citizenmenuiserie.arc_de_guerre": "Arc de guerre renforcé",
+  "item.citizenmenuiserie.arc_jade": "Arc de jade"
 }

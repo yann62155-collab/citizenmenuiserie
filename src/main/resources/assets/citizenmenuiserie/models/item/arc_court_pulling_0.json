@@ -1,0 +1,6 @@
+{
+  "parent": "citizenmenuiserie:item/arc_court",
+  "textures": {
+    "layer0": "citizenmenuiserie:item/arc_court_pulling_0"
+  }
+}

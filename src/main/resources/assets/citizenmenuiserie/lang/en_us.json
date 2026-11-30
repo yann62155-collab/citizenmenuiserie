@@ -14,5 +14,11 @@
   "item.citizenmenuiserie.copper_key": "Clé en cuivre",
   "item.citizenmenuiserie.blank_copper_key": "Clé vierge en cuivre",
   "item.citizenmenuiserie.gold_key": "Clé en or",
-  "item.citizenmenuiserie.blank_gold_key": "Clé vierge en or"
+  "item.citizenmenuiserie.blank_gold_key": "Clé vierge en or",
+  "item.citizenmenuiserie.arc_court": "Poacher's Short Bow",
+  "item.citizenmenuiserie.arc_long": "Yew Longbow",
+  "item.citizenmenuiserie.arc_composite": "Horn Composite Bow",
+  "item.citizenmenuiserie.arc_sylvestre": "Sylvan Bow",
+  "item.citizenmenuiserie.arc_de_guerre": "Reinforced War Bow",
+  "item.citizenmenuiserie.arc_jade": "Jade Bow"
 }
