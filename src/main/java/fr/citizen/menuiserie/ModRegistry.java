@@ -1,6 +1,8 @@
 package fr.citizen.menuiserie;
 
 import fr.citizen.menuiserie.block.KeyMachineBlock;
+import fr.citizen.menuiserie.bow.BowType;
+import fr.citizen.menuiserie.bow.CitizenBowItem;
 import fr.citizen.menuiserie.block.KeyedDoorBlock;
 import fr.citizen.menuiserie.block.KeyedDoorBlockEntity;
 import fr.citizen.menuiserie.block.MenuiserieTableBlock;
@@ -103,6 +105,15 @@ public final class ModRegistry {
         BLOCK_ENTITIES.register("keyed_door", () -> BlockEntityType.Builder.of(KeyedDoorBlockEntity::new,
             DOORS.values().stream().map(DeferredBlock::get).toArray(Block[]::new)).build(null));
 
+    // ---- Arcs ----
+    public static final Map<BowType, DeferredItem<CitizenBowItem>> BOWS = new EnumMap<>(BowType.class);
+    static {
+        for (BowType type : BowType.values()) {
+            BOWS.put(type, ITEMS.register(type.id(), () -> new CitizenBowItem(type,
+                new Item.Properties().durability(type.durability()).rarity(type.rarity()))));
+        }
+    }
+
     // ---- Menus ----
     public static final DeferredHolder<MenuType<?>, MenuType<MenuiserieMenu>> MENUISERIE_MENU =
         MENUS.register("menuiserie", () -> new MenuType<>(MenuiserieMenu::new, FeatureFlags.DEFAULT_FLAGS));
@@ -120,6 +131,7 @@ public final class ModRegistry {
                 for (KeyStyle s : KeyStyle.values()) output.accept(BLANK_KEYS.get(s).get());
                 for (KeyStyle s : KeyStyle.values()) output.accept(KEYS.get(s).get());
                 for (DoorType t : DoorType.values()) output.accept(DOOR_ITEMS.get(t).get());
+                for (BowType b : BowType.values()) output.accept(BOWS.get(b).get());
             })
             .build());
 

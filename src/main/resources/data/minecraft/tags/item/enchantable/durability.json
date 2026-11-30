@@ -1,0 +1,11 @@
+{
+  "replace": false,
+  "values": [
+    "citizenmenuiserie:arc_court",
+    "citizenmenuiserie:arc_long",
+    "citizenmenuiserie:arc_composite",
+    "citizenmenuiserie:arc_sylvestre",
+    "citizenmenuiserie:arc_de_guerre",
+    "citizenmenuiserie:arc_jade"
+  ]
+}

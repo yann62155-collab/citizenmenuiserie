@@ -1,0 +1,6 @@
+{
+  "parent": "citizenmenuiserie:item/arc_de_guerre",
+  "textures": {
+    "layer0": "citizenmenuiserie:item/arc_de_guerre_pulling_2"
+  }
+}

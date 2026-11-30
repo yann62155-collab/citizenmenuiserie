@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    " SC",
+    "S C",
+    " SC"
+  ],
+  "key": {
+    "S": {
+      "item": "minecraft:spruce_log"
+    },
+    "C": {
+      "item": "minecraft:string"
+    }
+  },
+  "result": {
+    "id": "citizenmenuiserie:arc_long",
+    "count": 1
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "parent": "citizenmenuiserie:item/arc_sylvestre",
+  "textures": {
+    "layer0": "citizenmenuiserie:item/arc_sylvestre_pulling_2"
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "parent": "citizenmenuiserie:item/arc_composite",
+  "textures": {
+    "layer0": "citizenmenuiserie:item/arc_composite_pulling_2"
+  }
+}

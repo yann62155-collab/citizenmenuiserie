@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    " BC",
+    "AFC",
+    " BC"
+  ],
+  "key": {
+    "B": {
+      "item": "minecraft:birch_log"
+    },
+    "A": {
+      "item": "minecraft:amethyst_shard"
+    },
+    "F": {
+      "item": "minecraft:feather"
+    },
+    "C": {
+      "item": "minecraft:string"
+    }
+  },
+  "result": {
+    "id": "citizenmenuiserie:arc_sylvestre",
+    "count": 1
+  }
+}
