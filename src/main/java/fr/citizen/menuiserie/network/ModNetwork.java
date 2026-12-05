@@ -15,6 +15,7 @@ public final class ModNetwork {
     public static void register(RegisterPayloadHandlersEvent event) {
         PayloadRegistrar registrar = event.registrar("1");
         registrar.playToServer(CraftDoorPayload.TYPE, CraftDoorPayload.STREAM_CODEC, ModNetwork::handleCraftDoor);
+        registrar.playToServer(CraftExtraPayload.TYPE, CraftExtraPayload.STREAM_CODEC, ModNetwork::handleCraftExtra);
         registrar.playToServer(KeyMachinePayload.TYPE, KeyMachinePayload.STREAM_CODEC, ModNetwork::handleKeyMachine);
     }
 
@@ -26,6 +27,12 @@ public final class ModNetwork {
         KeyStyle key = KeyStyle.byIndex(payload.keyStyle());
         if (door == null || key == null) return;
         menu.craft(player, door, key, payload.lockName());
+    }
+
+    private static void handleCraftExtra(CraftExtraPayload payload, IPayloadContext context) {
+        if (!(context.player() instanceof ServerPlayer player)) return;
+        if (!(player.containerMenu instanceof MenuiserieMenu menu) || !menu.stillValid(player)) return;
+        menu.craftExtra(player, payload.id());
     }
 
     private static void handleKeyMachine(KeyMachinePayload payload, IPayloadContext context) {
