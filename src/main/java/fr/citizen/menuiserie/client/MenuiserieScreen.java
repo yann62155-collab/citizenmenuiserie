@@ -3,9 +3,11 @@ package fr.citizen.menuiserie.client;
 import fr.citizen.menuiserie.DoorType;
 import fr.citizen.menuiserie.KeyStyle;
 import fr.citizen.menuiserie.ModRegistry;
+import fr.citizen.menuiserie.menu.ExtraCrafts;
 import fr.citizen.menuiserie.menu.InventoryHelper;
 import fr.citizen.menuiserie.menu.MenuiserieMenu;
 import fr.citizen.menuiserie.network.CraftDoorPayload;
+import fr.citizen.menuiserie.network.CraftExtraPayload;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.EditBox;
@@ -30,6 +32,9 @@ public class MenuiserieScreen extends AbstractContainerScreen<MenuiserieMenu> {
     private final List<Button> keyButtons = new ArrayList<>();
     private EditBox nameBox;
     private Button craftButton;
+    private Button citihubButton;
+    /** Création spéciale sélectionnée (ex. « citihub »), ou null pour une porte. */
+    private String extra;
 
     public MenuiserieScreen(MenuiserieMenu menu, Inventory inventory, Component title) {
         super(menu, inventory, title);
@@ -46,7 +51,7 @@ public class MenuiserieScreen extends AbstractContainerScreen<MenuiserieMenu> {
         DoorType[] doors = DoorType.values();
         for (int i = 0; i < doors.length; i++) {
             DoorType type = doors[i];
-            Button b = Button.builder(Component.literal(type.displayName()), btn -> selectedDoor = type)
+            Button b = Button.builder(Component.literal(type.displayName()), btn -> { selectedDoor = type; extra = null; })
                 .bounds(leftPos + 12, topPos + 36 + i * 20, BTN_W, BTN_H).build();
             doorButtons.add(addRenderableWidget(b));
         }
@@ -65,22 +70,35 @@ public class MenuiserieScreen extends AbstractContainerScreen<MenuiserieMenu> {
         nameBox.setHint(Component.literal("Nom gravé (ex : Boutique)"));
         addRenderableWidget(nameBox);
 
+        if (ExtraCrafts.result(ExtraCrafts.CITIHUB) != null) {
+            citihubButton = addRenderableWidget(Button.builder(Component.literal("Citihub ▸"),
+                    btn -> extra = ExtraCrafts.CITIHUB)
+                .bounds(leftPos + imageWidth - 72, topPos + 4, 64, 14).build());
+        }
+
         craftButton = addRenderableWidget(Button.builder(Component.literal("Fabriquer"), btn -> craft())
             .bounds(leftPos + 142, topPos + 183, 82, 18).build());
     }
 
     private void craft() {
+        if (extra != null) {
+            PacketDistributor.sendToServer(new CraftExtraPayload(extra));
+            return;
+        }
         PacketDistributor.sendToServer(new CraftDoorPayload(selectedDoor.ordinal(), selectedKey.ordinal(),
             nameBox.getValue()));
     }
 
     private Map<Item, Integer> cost() {
+        if (extra != null) return ExtraCrafts.cost(extra);
         return MenuiserieMenu.totalCost(selectedDoor, selectedKey);
     }
 
     @Override
     protected void containerTick() {
         super.containerTick();
+        for (Button k : keyButtons) k.visible = extra == null;
+        nameBox.visible = extra == null;
         if (minecraft != null && minecraft.player != null) {
             craftButton.active = minecraft.player.isCreative() || InventoryHelper.hasAll(minecraft.player, cost());
         }
@@ -96,9 +114,18 @@ public class MenuiserieScreen extends AbstractContainerScreen<MenuiserieMenu> {
     protected void renderLabels(GuiGraphics g, int mouseX, int mouseY) {
         g.drawString(font, title, (imageWidth - font.width(title)) / 2, 7, CitizenStyle.GOLD_LIGHT, false);
         g.drawString(font, "Modèle de porte", 12, 25, CitizenStyle.GOLD, false);
-        g.drawString(font, "Style de clé", 128, 25, CitizenStyle.GOLD, false);
+        if (extra == null) {
+            g.drawString(font, "Style de clé", 128, 25, CitizenStyle.GOLD, false);
+            g.drawString(font, "porte + clé", 166, 124, CitizenStyle.PARCHMENT_DARK, false);
+        } else {
+            g.drawString(font, "Citihub de guilde", 128, 25, CitizenStyle.GOLD, false);
+            g.drawString(font, "Cœur de la base", 128, 40, CitizenStyle.PARCHMENT_DARK, false);
+            g.drawString(font, "de votre guilde.", 128, 51, CitizenStyle.PARCHMENT_DARK, false);
+            g.drawString(font, "Posé par le chef", 128, 66, CitizenStyle.PARCHMENT_DARK, false);
+            g.drawString(font, "ou un officier.", 128, 77, CitizenStyle.PARCHMENT_DARK, false);
+            g.drawString(font, "Citihub", 148, 124, CitizenStyle.PARCHMENT_DARK, false);
+        }
         g.drawString(font, "Vous obtiendrez :", 128, 106, CitizenStyle.GOLD, false);
-        g.drawString(font, "porte + clé", 166, 124, CitizenStyle.PARCHMENT_DARK, false);
         g.drawString(font, "Matériaux", 12, 140, CitizenStyle.GOLD, false);
     }
 
@@ -107,10 +134,14 @@ public class MenuiserieScreen extends AbstractContainerScreen<MenuiserieMenu> {
         super.render(g, mouseX, mouseY, partialTick);
 
         // Sélections actuelles
-        Button d = doorButtons.get(selectedDoor.ordinal());
-        CitizenStyle.selected(g, d.getX(), d.getY(), d.getWidth(), d.getHeight());
-        Button k = keyButtons.get(selectedKey.ordinal());
-        CitizenStyle.selected(g, k.getX(), k.getY(), k.getWidth(), k.getHeight());
+        if (extra == null) {
+            Button d = doorButtons.get(selectedDoor.ordinal());
+            CitizenStyle.selected(g, d.getX(), d.getY(), d.getWidth(), d.getHeight());
+            Button k = keyButtons.get(selectedKey.ordinal());
+            CitizenStyle.selected(g, k.getX(), k.getY(), k.getWidth(), k.getHeight());
+        } else if (citihubButton != null) {
+            CitizenStyle.selected(g, citihubButton.getX(), citihubButton.getY(), citihubButton.getWidth(), citihubButton.getHeight());
+        }
 
         // Matériaux requis, sur le parchemin
         int x = leftPos + 18;
@@ -131,8 +162,13 @@ public class MenuiserieScreen extends AbstractContainerScreen<MenuiserieMenu> {
 
         // Aperçu de ce qui sera obtenu
         int px = leftPos + 128;
-        g.renderItem(new ItemStack(ModRegistry.doorItem(selectedDoor)), px, topPos + 120);
-        g.renderItem(new ItemStack(ModRegistry.keyItem(selectedKey)), px + 18, topPos + 120);
+        if (extra != null) {
+            Item r = ExtraCrafts.result(extra);
+            if (r != null) g.renderItem(new ItemStack(r), px, topPos + 120);
+        } else {
+            g.renderItem(new ItemStack(ModRegistry.doorItem(selectedDoor)), px, topPos + 120);
+            g.renderItem(new ItemStack(ModRegistry.keyItem(selectedKey)), px + 18, topPos + 120);
+        }
 
         renderTooltip(g, mouseX, mouseY);
     }

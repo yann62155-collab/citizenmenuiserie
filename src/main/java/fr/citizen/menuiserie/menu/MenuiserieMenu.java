@@ -68,6 +68,25 @@ public class MenuiserieMenu extends AbstractContainerMenu {
             + " fabriquée avec sa clé (n° " + lock.shortCode() + ").").withStyle(ChatFormatting.GOLD), false);
     }
 
+    /** Côté serveur : fabrique une création spéciale (ex. Citihub de guilde). */
+    public void craftExtra(ServerPlayer player, String id) {
+        Item result = ExtraCrafts.result(id);
+        if (result == null) return;
+        Map<Item, Integer> cost = ExtraCrafts.cost(id);
+        if (!player.isCreative() && !InventoryHelper.hasAll(player, cost)) {
+            player.displayClientMessage(Component.literal("Il vous manque des matériaux.")
+                .withStyle(ChatFormatting.RED), true);
+            return;
+        }
+        if (!player.isCreative()) InventoryHelper.removeAll(player, cost);
+        ItemStack stack = new ItemStack(result);
+        InventoryHelper.give(player, stack);
+        access.execute((level, pos) -> level.playSound(null, pos, SoundEvents.UI_STONECUTTER_TAKE_RESULT,
+            SoundSource.BLOCKS, 1.0F, 0.8F));
+        player.displayClientMessage(Component.literal("Vous avez fabriqué : ").append(stack.getHoverName())
+            .withStyle(ChatFormatting.GOLD), false);
+    }
+
     @Override
     public ItemStack quickMoveStack(Player player, int index) {
         return ItemStack.EMPTY;
