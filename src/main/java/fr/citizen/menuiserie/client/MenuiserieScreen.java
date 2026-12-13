@@ -33,6 +33,7 @@ public class MenuiserieScreen extends AbstractContainerScreen<MenuiserieMenu> {
     private EditBox nameBox;
     private Button craftButton;
     private Button citihubButton;
+    private Button pilleurButton;
     /** Création spéciale sélectionnée (ex. « citihub »), ou null pour une porte. */
     private String extra;
 
@@ -74,6 +75,11 @@ public class MenuiserieScreen extends AbstractContainerScreen<MenuiserieMenu> {
             citihubButton = addRenderableWidget(Button.builder(Component.literal("Citihub ▸"),
                     btn -> extra = ExtraCrafts.CITIHUB)
                 .bounds(leftPos + imageWidth - 72, topPos + 4, 64, 14).build());
+        }
+        if (ExtraCrafts.result(ExtraCrafts.PILLEUR) != null) {
+            pilleurButton = addRenderableWidget(Button.builder(Component.literal("Pilleur ▸"),
+                    btn -> extra = ExtraCrafts.PILLEUR)
+                .bounds(leftPos + 8, topPos + 4, 58, 14).build());
         }
 
         craftButton = addRenderableWidget(Button.builder(Component.literal("Fabriquer"), btn -> craft())
@@ -117,6 +123,13 @@ public class MenuiserieScreen extends AbstractContainerScreen<MenuiserieMenu> {
         if (extra == null) {
             g.drawString(font, "Style de clé", 128, 25, CitizenStyle.GOLD, false);
             g.drawString(font, "porte + clé", 166, 124, CitizenStyle.PARCHMENT_DARK, false);
+        } else if (ExtraCrafts.PILLEUR.equals(extra)) {
+            g.drawString(font, "Citizen Pilleur", 128, 25, CitizenStyle.GOLD, false);
+            g.drawString(font, "À poser à côté du", 128, 40, CitizenStyle.PARCHMENT_DARK, false);
+            g.drawString(font, "Citihub d'une autre", 128, 51, CitizenStyle.PARCHMENT_DARK, false);
+            g.drawString(font, "guilde : corrompt", 128, 66, CitizenStyle.PARCHMENT_DARK, false);
+            g.drawString(font, "sa protection.", 128, 77, CitizenStyle.PARCHMENT_DARK, false);
+            g.drawString(font, "Pilleur", 148, 124, CitizenStyle.PARCHMENT_DARK, false);
         } else {
             g.drawString(font, "Citihub de guilde", 128, 25, CitizenStyle.GOLD, false);
             g.drawString(font, "Cœur de la base", 128, 40, CitizenStyle.PARCHMENT_DARK, false);
@@ -139,8 +152,9 @@ public class MenuiserieScreen extends AbstractContainerScreen<MenuiserieMenu> {
             CitizenStyle.selected(g, d.getX(), d.getY(), d.getWidth(), d.getHeight());
             Button k = keyButtons.get(selectedKey.ordinal());
             CitizenStyle.selected(g, k.getX(), k.getY(), k.getWidth(), k.getHeight());
-        } else if (citihubButton != null) {
-            CitizenStyle.selected(g, citihubButton.getX(), citihubButton.getY(), citihubButton.getWidth(), citihubButton.getHeight());
+        } else {
+            Button sel = ExtraCrafts.PILLEUR.equals(extra) ? pilleurButton : citihubButton;
+            if (sel != null) CitizenStyle.selected(g, sel.getX(), sel.getY(), sel.getWidth(), sel.getHeight());
         }
 
         // Matériaux requis, sur le parchemin
